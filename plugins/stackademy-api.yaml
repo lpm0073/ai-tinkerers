@@ -34,8 +34,6 @@ spec:
     headers:
     - name: X-Debug-Request
       value: true
-    - name: X-API-Key
-      value: your_api_key_here
     - name: Content-Type
       value: application/json
     - name: Accept

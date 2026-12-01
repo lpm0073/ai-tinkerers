@@ -1,4 +1,4 @@
-# Stackademy
+# Stackademy AI Tinkerers Demo
 
 [![Checks](https://github.com/smarter-sh/stackademy/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/smarter-sh/stackademy/actions/workflows/checks.yml)
 [![Coverage](https://img.shields.io/codecov/c/github/smarter-sh/stackademy/main?label=coverage&logo=codecov)](https://codecov.io/gh/smarter-sh/stackademy)
