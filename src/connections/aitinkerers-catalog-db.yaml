@@ -1,0 +1,25 @@
+apiVersion: smarter.sh/v1
+kind: SqlConnection
+metadata:
+  description: Read-only connection to AI Tinkerers's course catalogue, the courses table of the stackademy database at smarter-mariadb:3306
+  name: aitinkerers_catalog_db
+  tags:
+    - aitinkerers
+    - sql
+  annotations:
+    smarter.sh/aitinkerers/owner: AI Tinkerers IT
+    smarter.sh/aitinkerers/purpose: the course catalogue, for the AI Tinkerers SQL advisor
+  version: 1.0.0
+spec:
+  connection:
+    authenticationMethod: tcpip
+    database: stackademy  # the course database of Smarter's built-in Stackademy example, which this demo borrows
+    dbEngine: django.db.backends.mysql
+    username: stackademy_catalog
+    hostname: smarter-mariadb
+    maxOverflow: 10
+    password: aitinkerers_catalog_db_password # the name of a Secret, not the password itself
+    poolSize: 5
+    port: 3306
+    timeout: 30
+    useSsl: false

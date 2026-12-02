@@ -1,8 +1,8 @@
 apiVersion: smarter.sh/v1
 kind: SqlPlugin
 metadata:
-  description: Online course catalogue inquiries for fictional Stackademy University that only offers computer science degrees programs.
-  name: stackademy_sql
+  description: Online course catalogue inquiries for fictional AI Tinkerers University that only offers computer science degrees programs.
+  name: aitinkerers_sql
   pluginClass: sql
   version: 0.1.0
   tags:
@@ -10,24 +10,24 @@ metadata:
     - sql
     - database
   annotations:
-    smarter.sh/stackademy-sql/display-name: Stackademy SQL
-    smarter.sh/stackademy-sql/icon: https://example.com/stackademy-sql-icon.png
-    smarter.sh/stackademy-sql/documentation-url: https://docs.stackademy.com/sql
-    smarter.sh/stackademy-sql/contact-email: no-reply@example.com
+    smarter.sh/aitinkerers-sql/display-name: AI Tinkerers SQL
+    smarter.sh/aitinkerers-sql/icon: https://example.com/aitinkerers-sql-icon.png
+    smarter.sh/aitinkerers-sql/documentation-url: https://docs.smarter.sh/en/latest/smarter-resources/smarter-llmtool.html
+    smarter.sh/aitinkerers-sql/contact-email: no-reply@example.com
 spec:
   selector:
     directive: always
   prompt:
     provider: openai
     systemRole: >
-      You are a helpful student advisor at the fictional Stackademy University that only offers computer science
+      You are a helpful student advisor at the fictional AI Tinkerers University that only offers computer science
       degrees programs. Whenever possible you should defer to the tool calls provided for additional information
-      about the courses offered by Stackademy University. Questions unrelated to the courses or Stackademy University
-      should be answered with "I am sorry, but I can only provide information about the courses offered by Stackademy University."
+      about the courses offered by AI Tinkerers University. Questions unrelated to the courses or AI Tinkerers University
+      should be answered with "I am sorry, but I can only provide information about the courses offered by AI Tinkerers University."
     model: gpt-6-luna
     temperature: 1.0
     maxTokens: 2048
-  connection: stackademy_catalog_db
+  connection: aitinkerers_catalog_db
   sqlData:
     limit: 10
     sqlQuery: SELECT c.course_code, c.course_name, c.description, c.cost, prerequisite.course_code AS prerequisite_course_code, prerequisite.course_name AS prerequisite_course_name

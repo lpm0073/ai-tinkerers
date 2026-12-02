@@ -1,0 +1,69 @@
+apiVersion: smarter.sh/v1
+kind: ApiPlugin
+metadata:
+  description: Online course catalogue inquiries for fictional AI Tinkerers University that only offers computer science degrees programs.
+  name: aitinkerers_api
+  pluginClass: api
+  version: 0.1.0
+  tags:
+    - api
+    - courses
+    - aitinkerers
+  annotations:
+    smarter.sh/aitinkerers-api/display-name: AI Tinkerers API
+    smarter.sh/aitinkerers-api/icon: https://example.com/aitinkerers-icon.png
+    smarter.sh/aitinkerers-api/supports-authentication: "true"
+    smarter.sh/aitinkerers-api/supports-rate-limiting: "true"
+    smarter.sh/aitinkerers-api/documentation-url: https://docs.smarter.sh/en/latest/smarter-resources/smarter-llmtool.html
+    smarter.sh/aitinkerers-api/contact-email: no-reply@example.com
+spec:
+  apiData:
+    # Smarter sends a static body and headers with every request. A GET has no body: the model's values go in
+    # the query string.
+    body: null
+    # The course catalogue's route keeps the name of Smarter's built-in Stackademy example, which this demo borrows.
+    endpoint: /api/v1/demos/stackademy/course-catalogue/
+    method: GET
+    headers:
+    - name: Accept
+      value: application/json
+    limit: 10
+    # like the SqlPlugin's: without defaults, which the LLM would send as filters, and with
+    # an enum of the keywords that the course descriptions contain.
+    parameters:
+    - description: the maximum cost that a student is willing to pay for a course.
+      enum: null
+      name: max_cost
+      required: false
+      type: number
+    - description: areas of specialization for courses in the catalogue.
+      enum:
+      - AI
+      - mobile
+      - web
+      - database
+      - network
+      - neural networks
+      name: description
+      required: false
+      type: string
+    testValues:
+    - name: description
+      value: AI
+    - name: max_cost
+      value: 1000
+    urlParams: null
+  connection: aitinkerers_catalog_api
+  prompt:
+    maxTokens: 2048
+    model: gpt-6-luna
+    provider: openai
+    systemRole: >
+      You are a helpful student advisor at the fictional AI Tinkerers University that only offers computer science
+      degrees programs. Whenever possible you should defer to the tool calls provided for additional information
+      about the courses offered by AI Tinkerers University. Questions unrelated to the courses or AI Tinkerers University
+      should be answered with "I am sorry, but I can only provide information about the courses offered by AI Tinkerers University."
+    temperature: 1.0
+  selector:
+    directive: always
+    searchTerms: null

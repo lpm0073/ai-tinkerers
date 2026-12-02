@@ -1,14 +1,14 @@
-# Stackademy AI Tinkerers Demo
+# AI Tinkerers AI Tinkerers Demo
 
 [![Checks](https://github.com/lpm0073/ai-tinkerers/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/lpm0073/ai-tinkerers/actions/workflows/checks.yml)
-[![Docs](https://img.shields.io/badge/Read%20the%20Docs-smarter.sh-blue?logo=readthedocs)](https://docs.smarter.sh/en/latest/smarter-framework/smarter-manifests/stackademy.html)
+[![Docs](https://img.shields.io/badge/Read%20the%20Docs-smarter.sh-blue?logo=readthedocs)](https://docs.smarter.sh/en/latest/smarter-framework/smarter-manifests/aitinkerers.html)
 [![Website](https://img.shields.io/badge/official%20web%20site-smarter.sh-blue?logo=google-chrome)](https://smarter.sh)
 [![Slack](https://img.shields.io/badge/Slack-The%20Smarter%20Project-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/thesmarterproject/shared_invite/zt-4f0t6v46q-e2c5Of4hS4fBr_XwfQARCw)
 
 **An AI course advisor for a fictional business that no AI model has ever heard of (because it doesn't exist), built with [Smarter](https://smarter.sh)'s no-code tool calling.**
 
-Ask ChatGPT, Claude or Gemini _"Does Stackademy offer a course on AI, for under $1,000?"_ and none of them can
-answer. Stackademy is a fictional online code academy, so no AI model has ever seen its course catalogue. Its
+Ask ChatGPT, Claude or Gemini _"Does AI Tinkerers offer a course on AI, for under $1,000?"_ and none of them can
+answer. AI Tinkerers is a fictional online code academy, so no AI model has ever seen its course catalogue. Its
 catalogue lives where your organization's data lives too: **in a private database**, behind a password, where no
 AI model can see it. Your products, prices, inventory, policies and customers aren't in any model's training, and
 they change every day.
@@ -25,13 +25,13 @@ never finish it.
 
 **Smarter's plugin architecture does all of that for you, with no code.** You describe the database, the query,
 and the values that the model may fill in, in a few short text files called manifests, and Smarter does the rest.
-This repository is a complete, working example: Stackademy's AI course advisor answers students' questions from
-Stackademy's own private database, and from its private web API. The manifests for the advisors, their tools,
+This repository is a complete, working example: AI Tinkerers's AI course advisor answers students' questions from
+AI Tinkerers's own private database, and from its private web API. The manifests for the advisors, their tools,
 their database and API connections, and their passwords are all here.
 
-## Meet Stackademy
+## Meet AI Tinkerers
 
-Stackademy is an online code academy. It offers 48 computer science courses, from **CS101 Introduction to Computer
+AI Tinkerers is an online code academy. It offers 48 computer science courses, from **CS101 Introduction to Computer
 Science** to **CS408 Professional Practice**, on everything from web development and databases to cloud
 architecture, machine learning and quantum computing. Each course has a code, a short description, a price
 between $450 and $1,000, and usually a prerequisite: you take CS301 Machine Learning after CS210 Artificial
@@ -43,13 +43,13 @@ Every day, prospective students ask the same kinds of questions:
 - _"My budget is $1,000. What courses can I take?"_
 - _"I want to study programming. Where should I start?"_
 
-Stackademy wants an assistant on its website that answers them any time of day.
+AI Tinkerers wants an assistant on its website that answers them any time of day.
 
 ### The problem: the answers are in a private database
 
 An AI model, however capable, knows only what was in its training data: a snapshot of the public internet.
-Stackademy's catalogue was never in it. It lives in Stackademy's own database, behind a password, like most of the
-data that any organization runs on. So a model asked about Stackademy's courses can do one of two things. It can
+AI Tinkerers's catalogue was never in it. It lives in AI Tinkerers's own database, behind a password, like most of the
+data that any organization runs on. So a model asked about AI Tinkerers's courses can do one of two things. It can
 say that it doesn't know, which helps nobody. Or, worse, it can make something up: a plausible course, at a
 plausible price, that doesn't exist. That's called a _hallucination_, and a student who enrolls on the strength of
 one won't be pleased.
@@ -69,17 +69,17 @@ application runs it, and hands the result back to the model, which answers from 
 ```mermaid
 sequenceDiagram
     actor Student
-    participant Stanley as Stanley<br/>(Smarter LLMClient)
+    participant Alvin as Alvin<br/>(Smarter LLMClient)
     participant Model as AI model
-    participant DB as Stackademy's<br/>course database
-    Student->>Stanley: My budget is $1,000. What AI courses can I take?
-    Stanley->>Model: the question, and the course search tool
-    Model->>Stanley: call the course search tool,<br/>with description = AI, max_cost = 1000
-    Stanley->>DB: SELECT ... WHERE description LIKE '%AI%' AND cost <= 1000
-    DB->>Stanley: CS210 Artificial Intelligence, $700, ...
-    Stanley->>Model: the courses that the tool found
-    Model->>Stanley: an answer, from those courses
-    Stanley->>Student: You can take CS210 Artificial Intelligence, for $700...
+    participant DB as AI Tinkerers's<br/>course database
+    Student->>Alvin: My budget is $1,000. What AI courses can I take?
+    Alvin->>Model: the question, and the course search tool
+    Model->>Alvin: call the course search tool,<br/>with description = AI, max_cost = 1000
+    Alvin->>DB: SELECT ... WHERE description LIKE '%AI%' AND cost <= 1000
+    DB->>Alvin: CS210 Artificial Intelligence, $700, ...
+    Alvin->>Model: the courses that the tool found
+    Model->>Alvin: an answer, from those courses
+    Alvin->>Student: You can take CS210 Artificial Intelligence, for $700...
 ```
 
 ### Why connecting a private database to tool calls is so hard
@@ -120,16 +120,16 @@ step above:
 
 The same goes for a private web API, with an **ApiConnection** and an **ApiPlugin**.
 
-So Stackademy's course advisor, **Stanley**, never guesses. He looks the answer up, in Stackademy's own data.
+So AI Tinkerers's course advisor, **Alvin**, never guesses. He looks the answer up, in AI Tinkerers's own data.
 
-Stackademy's catalogue lives in two places, as data often does in real organizations: in the registrar's
+AI Tinkerers's catalogue lives in two places, as data often does in real organizations: in the registrar's
 **database**, and behind the course catalogue's **web API**. These are the two most common uses of tool calling, so
-this project builds Stanley twice, once for each:
+this project builds Alvin twice, once for each:
 
 | Assistant        | Looks up courses in            | With a                                                   |
 | ---------------- | ------------------------------ | -------------------------------------------------------- |
-| `stackademy_sql` | the course database (MariaDB)  | SqlPlugin: a SQL query, with the model's values in it    |
-| `stackademy_api` | the course catalogue's web API | ApiPlugin: a web API call, with the model's values in it |
+| `aitinkerers_sql` | the course database (MariaDB)  | SqlPlugin: a SQL query, with the model's values in it    |
+| `aitinkerers_api` | the course catalogue's web API | ApiPlugin: a web API call, with the model's values in it |
 
 Both answer the same questions, so you can compare the two approaches side by side and copy whichever fits your
 own data. Neither needed a line of code.
@@ -140,28 +140,28 @@ The repository contains eight manifests:
 
 | Folder | Manifests | Purpose |
 | --- | --- | --- |
-| [`secrets/`](secrets/) | 2 | Demo database password and course catalogue API key |
-| [`connections/`](connections/) | 2 | SQL and API connections |
-| [`plugins/`](plugins/) | 2 | SQL and API tools |
-| [`llm-clients/`](llm-clients/) | 2 | The Stackademy SQL and API assistants |
+| [`src/secrets/`](src/secrets/) | 2 | Demo database password and course catalogue API key |
+| [`src/connections/`](src/connections/) | 2 | SQL and API connections |
+| [`src/plugins/`](src/plugins/) | 2 | SQL and API tools |
+| [`src/llm-clients/`](src/llm-clients/) | 2 | The AI Tinkerers SQL and API assistants |
 
 ```mermaid
 flowchart LR
     subgraph secrets["Secrets"]
-        DBSecret["stackademy_catalog_db_password"]
-        APISecret["stackademy_catalog_api_key"]
+        DBSecret["aitinkerers_catalog_db_password"]
+        APISecret["aitinkerers_catalog_api_key"]
     end
     subgraph connections["Connections"]
-        DBConnection["stackademy_catalog_db"]
-        APIConnection["stackademy_catalog_api"]
+        DBConnection["aitinkerers_catalog_db"]
+        APIConnection["aitinkerers_catalog_api"]
     end
     subgraph plugins["Plugins"]
-        SQLPlugin["stackademy_sql"]
-        APIPlugin["stackademy_api"]
+        SQLPlugin["aitinkerers_sql"]
+        APIPlugin["aitinkerers_api"]
     end
     subgraph assistants["LLMClients"]
-        SQLClient["stackademy_sql"]
-        APIClient["stackademy_api"]
+        SQLClient["aitinkerers_sql"]
+        APIClient["aitinkerers_api"]
     end
 
     DBSecret --> DBConnection --> SQLPlugin --> SQLClient
@@ -172,19 +172,19 @@ flowchart LR
 
 ### Secrets
 
-The [secrets directory](secrets/) contains public demonstration credentials only:
+The [secrets directory](src/secrets/) contains public demonstration credentials only:
 
-- [`stackademy-catalog-db-password.yaml`](secrets/stackademy-catalog-db-password.yaml) supplies the read-only course database password.
-- [`stackademy-catalog-api-key.yaml`](secrets/stackademy-catalog-api-key.yaml) supplies the course catalogue API key.
+- [`aitinkerers-catalog-db-password.yaml`](src/secrets/aitinkerers-catalog-db-password.yaml) supplies the read-only course database password.
+- [`aitinkerers-catalog-api-key.yaml`](src/secrets/aitinkerers-catalog-api-key.yaml) supplies the course catalogue API key.
 
 The values in these files are public demo credentials. Never commit real credentials to a repository.
 
 ### Connections
 
-The [connections directory](connections/) contains:
+The [connections directory](src/connections/) contains:
 
-- [`stackademy-catalog-db.yaml`](connections/stackademy-catalog-db.yaml), a `SqlConnection` for the `stackademy` MariaDB database.
-- [`stackademy-catalog-api.yaml.tpl`](connections/stackademy-catalog-api.yaml.tpl), an `ApiConnection` template for the course catalogue API.
+- [`aitinkerers-catalog-db.yaml`](src/connections/aitinkerers-catalog-db.yaml), a `SqlConnection` for the course database. The database, `stackademy`, its read-only user and the course catalogue API's route, `/api/v1/demos/stackademy/course-catalogue/`, keep the names of Smarter's built-in Stackademy example, whose catalogue this demo borrows: every Smarter platform creates them when it's set up.
+- [`aitinkerers-catalog-api.yaml.tpl`](src/connections/aitinkerers-catalog-api.yaml.tpl), an `ApiConnection` template for the course catalogue API.
 
 The API connection's `baseUrl` comes from `smarter_settings`. Both placeholders are filled in from `smarter_settings` by [`smarter/lib/manifest/template.py`](https://github.com/smarter-sh/smarter/blob/main/smarter/smarter/lib/manifest/template.py):
 
@@ -201,10 +201,10 @@ The **Apply Manifest** page does not fill in templates. To apply this one yourse
 
 ### Plugins
 
-The [plugins directory](plugins/) contains one tool for each assistant:
+The [plugins directory](src/plugins/) contains one tool for each assistant:
 
-- [`stackademy-sql.yaml`](plugins/stackademy-sql.yaml) converts the model's course filters into a parameterized SQL query.
-- [`stackademy-api.yaml`](plugins/stackademy-api.yaml) converts the model's course filters into course catalogue API request parameters.
+- [`aitinkerers-sql.yaml`](src/plugins/aitinkerers-sql.yaml) converts the model's course filters into a parameterized SQL query.
+- [`aitinkerers-api.yaml`](src/plugins/aitinkerers-api.yaml) converts the model's course filters into course catalogue API request parameters.
 
 Both plugins accept:
 
@@ -213,10 +213,10 @@ Both plugins accept:
 
 ### LLMClients
 
-The [llm-clients directory](llm-clients/) contains:
+The [llm-clients directory](src/llm-clients/) contains:
 
-- [`stackademy-sql.yaml`](llm-clients/stackademy-sql.yaml), whose `plugins` list references `stackademy_sql`.
-- [`stackademy-api.yaml`](llm-clients/stackademy-api.yaml), whose `plugins` list references `stackademy_api`.
+- [`aitinkerers-sql.yaml`](src/llm-clients/aitinkerers-sql.yaml), whose `plugins` list references `aitinkerers_sql`.
+- [`aitinkerers-api.yaml`](src/llm-clients/aitinkerers-api.yaml), whose `plugins` list references `aitinkerers_api`.
 
 Each manifest defines the model provider, model, system instructions, welcome message, example prompts, and chat window styles.
 
@@ -224,11 +224,11 @@ Each manifest defines the model provider, model, system instructions, welcome me
 
 Apply the manifests in dependency order through the Smarter web console's **Apply Manifest** page:
 
-1. [`secrets/`](secrets/)
-2. [`connections/stackademy-catalog-db.yaml`](connections/stackademy-catalog-db.yaml)
-3. [`connections/stackademy-catalog-api.yaml.tpl`](connections/stackademy-catalog-api.yaml.tpl), or your resolved `.yaml` copy
-4. [`plugins/`](plugins/)
-5. [`llm-clients/`](llm-clients/)
+1. [`src/secrets/`](src/secrets/)
+2. [`src/connections/aitinkerers-catalog-db.yaml`](src/connections/aitinkerers-catalog-db.yaml)
+3. [`src/connections/aitinkerers-catalog-api.yaml.tpl`](src/connections/aitinkerers-catalog-api.yaml.tpl), or your resolved `.yaml` copy
+4. [`src/plugins/`](src/plugins/)
+5. [`src/llm-clients/`](src/llm-clients/)
 
 A dependent resource can only refer to a resource that has already been created. Applying an unchanged manifest again updates the resource declaratively.
 
@@ -236,7 +236,7 @@ After applying the LLMClient manifests, open each one in the Smarter web console
 
 > My budget is $1,000. What courses can I take?
 
-The SQL and API assistants use their respective plugins to answer from Stackademy's course data.
+The SQL and API assistants use their respective plugins to answer from AI Tinkerers's course data.
 
 ## Reading a manifest
 
@@ -246,15 +246,15 @@ Every manifest has the same top-level structure:
 apiVersion: smarter.sh/v1
 kind: LLMClient
 metadata:
-  name: stackademy_sql
-  description: Stackademy SQL course advisor
+  name: aitinkerers_sql
+  description: AI Tinkerers SQL course advisor
   version: 1.0.0
   tags:
-    - stackademy
+    - aitinkerers
     - sql
 spec:
   plugins:
-    - stackademy_sql
+    - aitinkerers_sql
 ```
 
 - `apiVersion` is the Smarter manifest format version.

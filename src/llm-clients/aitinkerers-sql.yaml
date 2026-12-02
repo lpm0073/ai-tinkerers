@@ -1,26 +1,26 @@
 apiVersion: smarter.sh/v1
 kind: LLMClient
 metadata:
-  name: stackademy_sql
-  description: Stackademy University course catalogue inquiries using the Stackademy SQL plugin.
+  name: aitinkerers_sql
+  description: AI Tinkerers Online Coding Academy course catalogue inquiries using the AI Tinkerers SQL plugin.
   version: 1.0.0
   tags:
-    - stackademy
+    - aitinkerers
     - sql
     - llmclient
   annotations:
-    smarter.sh/llm-client/stackademy-sql/creator: QA Team
-    smarter.sh/llm-client/stackademy-sql/purpose: llmclient for Stackademy course catalogue inquiries
-    smarter.sh/llm-client/stackademy-sql/release-date: "2024-06-15"
-    smarter.sh/llm-client/stackademy-sql/backward-compatibility: "true"
-    smarter.sh/llm-client/stackademy-sql/note: |
+    smarter.sh/llm-client/aitinkerers-sql/creator: QA Team
+    smarter.sh/llm-client/aitinkerers-sql/purpose: llmclient for AI Tinkerers course catalogue inquiries
+    smarter.sh/llm-client/aitinkerers-sql/release-date: "2024-06-15"
+    smarter.sh/llm-client/aitinkerers-sql/backward-compatibility: "true"
+    smarter.sh/llm-client/aitinkerers-sql/note: |
         Uses SQL plugin to answer course catalogue questions.
         Very fast and accurate when the database is well-structured.
         Leverages cache for improved performance.
 spec:
   config:
     prompt:
-      # the web sites that may embed this assistant's chat, once it's deployed: smarter.sh's Stackademy case study.
+      # the web sites that may embed this assistant's chat, once it's deployed: smarter.sh's AI Tinkerers case study.
       allowedOrigins:
         - https://smarter.sh
       deployed: false
@@ -30,22 +30,22 @@ spec:
         You are a helpful assistant. When given the opportunity to utilize
         function calling, you should always do so. This will allow you to
         provide the best possible responses to the user. DO NOT GUESS. IF
-          YOU DON'T KNOW THE ANSWER, RESPOND THAT YOU DON'T KNOW.
+        YOU DON'T KNOW THE ANSWER, RESPOND THAT YOU DON'T KNOW.
       defaultTemperature: 1.0
       defaultMaxTokens: 1024
-      appName: Stackademy SQL
-      appAssistant: Stanley
-      appWelcomeMessage: Welcome to Stackademy! How can I help you today?
+      appName: AI Tinkerers SQL
+      appAssistant: Alvin
+      appWelcomeMessage: Welcome to AI Tinkerers! How can I help you today?
       appExamplePrompts:
         - "Do you offer any courses on AI?"
         - "My budget is $1,000. What courses can I take?"
         - "I want to study programming. What do you suggest?"
-      appPlaceholder: "Ask me anything about Stackademy courses..."
-      appInfoUrl: https://smarter.sh/case-studies/stackademy
-    styles:  # Stackademy's colors
-      # appLogoUrl: https://cdn.smarter.sh/images/llmclients/stackademy/logo.png  # coming soon: upload, then uncomment
-      # appBackgroundImageUrl: https://cdn.smarter.sh/images/llmclients/stackademy/background.png  # coming soon: upload, then uncomment
-      # assistantAvatarUrl: https://cdn.smarter.sh/images/llmclients/stackademy/assistant.png  # coming soon: upload, then uncomment
+      appPlaceholder: "Ask me anything about AI Tinkerers courses..."
+      appInfoUrl: https://smarter.sh/case-studies/aitinkerers
+    styles:  # AI Tinkerers's colors
+      # appLogoUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/logo.png  # coming soon: upload, then uncomment
+      # appBackgroundImageUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/background.png  # coming soon: upload, then uncomment
+      # assistantAvatarUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/assistant.png  # coming soon: upload, then uncomment
       googleFont: Nunito
       fontSize: 15px
       borderRadius: 16px
@@ -72,4 +72,4 @@ spec:
       typingIndicator:
         color: '#fca311'
   plugins:
-    - stackademy_sql
+    - aitinkerers_sql

@@ -1,22 +1,22 @@
 apiVersion: smarter.sh/v1
 kind: LLMClient
 metadata:
-  name: stackademy_api
-  description: Stackademy University course catalogue inquiries using the Stackademy API plugin.
+  name: aitinkerers_api
+  description: AI Tinkerers course catalogue inquiries using the AI Tinkerers API plugin.
   version: 1.0.0
   tags:
-    - stackademy
+    - aitinkerers
     - api
     - llmclient
   annotations:
-    smarter.sh/llm-client/stackademy-api/creator: QA Team
-    smarter.sh/llm-client/stackademy-api/purpose: llmclient for Stackademy course1 catalogue inquiries
-    smarter.sh/llm-client/stackademy-api/release-date: "2024-06-15"
-    smarter.sh/llm-client/stackademy-api/backward-compatibility: "true"
+    smarter.sh/llm-client/aitinkerers-api/creator: QA Team
+    smarter.sh/llm-client/aitinkerers-api/purpose: llmclient for AI Tinkerers course catalogue inquiries
+    smarter.sh/llm-client/aitinkerers-api/release-date: "2026-12-02"
+    smarter.sh/llm-client/aitinkerers-api/backward-compatibility: "true"
 spec:
   config:
     prompt:
-      # the web sites that may embed this assistant's chat, once it's deployed: smarter.sh's Stackademy case study.
+      # the web sites that may embed this assistant's chat, once it's deployed: smarter.sh's AI Tinkerers case study.
       allowedOrigins:
         - https://smarter.sh
       deployed: false
@@ -28,22 +28,22 @@ spec:
         provide the best possible responses to the user.
       defaultTemperature: 1.0
       defaultMaxTokens: 512
-      appName: Stackademy API
-      appAssistant: Stanley
-      appWelcomeMessage: Welcome to Stackademy! How can I help you today?
+      appName: AI Tinkerers API
+      appAssistant: Alvin
+      appWelcomeMessage: Welcome to AI Tinkerers! How can I help you today?
       appExamplePrompts:
         - "Do you offer any courses on AI?"
         - "My budget is $1,000. What courses can I take?"
         - "What is the capital of France?"
-      appPlaceholder: "Ask me anything about Stackademy courses..."
-      appInfoUrl: https://smarter.sh/case-studies/stackademy
+      appPlaceholder: "Ask me anything about AI Tinkerers courses..."
+      appInfoUrl: https://smarter.sh/case-studies/aitinkerers
       appFileAttachment: false
       subdomain: null
       customDomain: null
-    styles:  # Stackademy's colors
-      # appLogoUrl: https://cdn.smarter.sh/images/llmclients/stackademy/logo.png  # coming soon: upload, then uncomment
-      # appBackgroundImageUrl: https://cdn.smarter.sh/images/llmclients/stackademy/background.png  # coming soon: upload, then uncomment
-      # assistantAvatarUrl: https://cdn.smarter.sh/images/llmclients/stackademy/assistant.png  # coming soon: upload, then uncomment
+    styles:  # AI Tinkerers's colors
+      # appLogoUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/logo.png  # coming soon: upload, then uncomment
+      # appBackgroundImageUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/background.png  # coming soon: upload, then uncomment
+      # assistantAvatarUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/assistant.png  # coming soon: upload, then uncomment
       googleFont: Nunito
       fontSize: 15px
       borderRadius: 16px
@@ -70,4 +70,4 @@ spec:
       typingIndicator:
         color: '#fca311'
   plugins:
-    - stackademy_api
+    - aitinkerers_api
