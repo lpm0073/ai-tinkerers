@@ -9,11 +9,11 @@
 
 ## 1. What Smarter is, and who it's for (1:12)
 
->[talking head] in late 2022 I set out to create an [instructional tool](https://github.com/FullStackWithLawrence/aws-openai) for working with LLM tool calls. That ended up being a dismal failure, not because it didn't work but because no student could understand it. Too many languages and too much in the way of technical know-how requirements across a variety of topics. So the project I'm about to show you -- my 2nd attempt at this -- was born out of that experience.
+>[talking head] in late 2022 I set out to create an [instructional tool](https://github.com/FullStackWithLawrence/aws-openai) for working with LLM tool calls. That ended up being a dismal failure, not because it didn't work but because no student could understand it. Too many languages and too much in the way of technical know-how requirements across a variety of topics. So the project I'm about to show you was born out of that experience and its my 2nd attempt.
 
->[talking head] The Smarter Project is an open source Docker-based Python-Django project that began in 2023. It focuses more broadly on how non-technical professionals can leverage generative AI for their jobs. Smarter runs natively on Kubernetes or on your laptop. It's been in production for a year, and it recently bumped to version 1.0.
+>[talking head] The Smarter Project is an open source Docker-based Python-Django project that began in 2023. It's web console based and focuses more broadly on how non-technical professionals can leverage generative AI for their jobs. Smarter runs natively on Kubernetes or on your laptop. It's been in production for a year, around a thousand students have used it so far, and it recently bumped to version 1.0.
 
->[voiceover] It's used two ways: organizations use it to build governed AI applications, and instructors use it to teach AI. Both groups need the same thing: an AI application that works with managed resources on *their* data. So that's what I'll build for you, live, in three minutes.
+>[voiceover] It's used two ways: organizations use it to build governed AI applications, and instructors like me use it to teach AI. Both groups need the same thing: an AI application that works with shareable, interchangeable managed resources that can interact with *their* private data and IT services. So that's what I'm going to build for you right now, in three minutes.
 ---
 
 **Internal notes:** this room knows tool calling as well as you do. Explain nothing about the loop, function schemas or hallucination. Spend every second on what they haven't seen: the declarative resource model, GitOps apply by an ordinary user, credential indirection, and where the tool call actually runs.
@@ -24,7 +24,7 @@
 
 - On screen: the console tab, **Apply Manifest → From a GitHub repository**, URL already filled in.
 
->The demo is a chatbot course advisor for a fictitious AI Tinkerers Online Coding Academy, a made-up school whose course catalog sits in a private MariaDB database that no LLM training set has ever seen. In Smarter that whole app is eight YAML files in this GitHub repo (a password, a database connection, a SQL tool and the chatbot itself, plus a twin that reads a REST API variant), and I'm about to load them, signed in as an ordinary user.
+>Our demo is a chatbot course sales assistant for a fictitious AI Tinkerers Online Coding Academy, a made-up school whose course catalog sits in a private MariaDB database that no LLM training set has ever seen before. In Smarter the entire app is defined with around a half dozen YAML files managed in a public GitHub repo. I'm going to create all of them, right now.
 
 - Click **Apply repository**. While the stepper moves Queued → Clone → Apply and the rows turn green:
 
