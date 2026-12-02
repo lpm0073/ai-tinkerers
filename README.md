@@ -52,10 +52,6 @@ The demo builds the Academy's course advisor, **Alvin**, twice: `aitinkerers_sql
 `aitinkerers_api` over the API. Both answer the same questions, so you can compare the two approaches side by
 side. All Smarter managed resources are defined and declared with [YAML manifests](src/) similar to what Kubernetes uses.
 
-This is the **Architecture** tab of `aitinkerers_sql` in the Smarter web console: the LLMClient, its AI provider,
-the SqlPlugin, the SqlConnection, and the database password Secret. `aitinkerers_api` has the same shape, with an
-ApiPlugin, an ApiConnection and the API key Secret.
-
 ![The Architecture tab of aitinkerers_sql in the Smarter web console](docs/static/application-stack.png)
 
 ## Resources
@@ -123,8 +119,7 @@ Apply the manifests in dependency order through the Smarter web console's **Appl
 A dependent resource can only refer to a resource that has already been created. Applying an unchanged manifest again updates the resource declaratively.
 
 You can also apply them all at once: on the **Apply Manifest** page, choose **From a GitHub repository**, enter
-`https://github.com/lpm0073/ai-tinkerers` and choose **Apply repository**. Smarter applies every manifest in
-dependency order and lists the result of each.
+`https://github.com/lpm0073/ai-tinkerers` and choose **Apply repository**.
 
 ![All eight manifests applied from this repository on the Apply Manifest page](docs/static/batch-apply.png)
 
