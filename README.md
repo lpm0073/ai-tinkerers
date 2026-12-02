@@ -63,7 +63,7 @@ The [secrets directory](src/secrets/) contains public demonstration credentials 
 - [`aitinkerers-catalog-db-password.yaml`](src/secrets/aitinkerers-catalog-db-password.yaml) supplies the read-only course database password.
 - [`aitinkerers-catalog-api-key.yaml`](src/secrets/aitinkerers-catalog-api-key.yaml) supplies the course catalogue API key.
 
-The values in these files are public demo credentials. Never commit real credentials to a repository.
+The values in these files are publicly-available demo credentials.
 
 ### Connections
 
@@ -83,7 +83,7 @@ baseUrl: ${environment_platform_scheme}://${environment_platform_domain}
 | `environment_platform_scheme` | the scheme of `smarter_settings.environment_url`, or `https` if it has none | `https`, or `http` in local development |
 | `environment_platform_domain` | `smarter_settings.environment_platform_domain` | `alpha.platform.example.com`, or `localhost:9357` in local development |
 
-The **Apply Manifest** page does not fill in templates. To apply this one yourself, save a copy ending in `.yaml`, replace `baseUrl` with your platform's URL, e.g. `https://alpha.platform.example.com`, and apply that copy.
+Applying from the GitHub repository fills these in. The manifest editor doesn't: to paste this one in by hand, replace `baseUrl` with your platform's URL, e.g. `https://alpha.platform.example.com`.
 
 ### Plugins
 
@@ -97,7 +97,7 @@ Both plugins accept:
 - `description`: an optional course specialization such as `AI`, `mobile`, `web`, `database`, `network`, or `neural networks`.
 - `max_cost`: an optional maximum course cost.
 
-### LLMClients
+### LLMClients (aka "Harnesses")
 
 The [llm-clients directory](src/llm-clients/) contains:
 
@@ -108,26 +108,16 @@ Each manifest defines the model provider, model, system instructions, welcome me
 
 ## Applying the manifests
 
-Apply the manifests in dependency order through the Smarter web console's **Apply Manifest** page:
-
-1. [`src/secrets/`](src/secrets/)
-2. [`src/connections/aitinkerers-catalog-db.yaml`](src/connections/aitinkerers-catalog-db.yaml)
-3. [`src/connections/aitinkerers-catalog-api.yaml.tpl`](src/connections/aitinkerers-catalog-api.yaml.tpl), or your resolved `.yaml` copy
-4. [`src/plugins/`](src/plugins/)
-5. [`src/llm-clients/`](src/llm-clients/)
-
-A dependent resource can only refer to a resource that has already been created. Applying an unchanged manifest again updates the resource declaratively.
-
-You can also apply them all at once: on the **Apply Manifest** page, choose **From a GitHub repository**, enter
-`https://github.com/lpm0073/ai-tinkerers` and choose **Apply repository**.
+In the Smarter web console's **Apply Manifest** page, choose **From a GitHub repository**, enter
+`https://github.com/lpm0073/ai-tinkerers` and choose **Apply repository**. Smarter resolves the dependencies
+between the manifests, applies them in the right order, and fills in the ApiConnection template. Applying again is
+idempotent.
 
 ![All eight manifests applied from this repository on the Apply Manifest page](docs/static/batch-apply.png)
 
 After applying the LLMClient manifests, open each one in the Smarter web console and choose **Chat**. Ask, for example:
 
 > My budget is $1,000. What courses can I take?
-
-The SQL and API assistants use their respective plugins to answer from the Academy's course data.
 
 ## Reading a manifest
 
