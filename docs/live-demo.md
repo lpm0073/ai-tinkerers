@@ -1,13 +1,10 @@
 # AI Tinkerers live demo
 
-**Total time: about 5:10, 10 seconds over** (intro 1:12, build 1:00, run 0:25, stack/tool/credential 1:38, close 0:55)
-
-- Smarter origin story: born from a failed attempt at creating a good instructional tool / cookiecutter for LLM prompting with tool calls
-- the manifest idea comes from Kubernetes, where you fill out a form then magic and fairy dust creates your cloud infrastructure
+**Total time: about 5:15**
 
 ---
 
-## 1. What Smarter is, and who it's for (1:12)
+## 1. What Smarter is, and who it's for (1:20)
 
 >[talking head] in late 2022 I set out to create an [instructional tool](https://github.com/FullStackWithLawrence/aws-openai) for working with LLM tool calls. That ended up being a dismal failure, not because it didn't work but because no student could understand it. Too many languages and too much in the way of technical know-how requirements across a variety of topics. So the project I'm about to show you was born out of that experience and its my 2nd attempt.
 
@@ -20,15 +17,15 @@
 
 ---
 
-## 2. Build an application from a GitHub repo (1:00)
+## 2. Build an application from a GitHub repo (1:02)
 
 - On screen: the console tab, **Apply Manifest → From a GitHub repository**, URL already filled in.
 
->Our demo is a chatbot course sales assistant for a fictitious AI Tinkerers Online Coding Academy, a made-up school whose course catalog sits in a private MariaDB database that no LLM training set has ever seen before. In Smarter the entire app is defined with around a half dozen YAML files managed in a public GitHub repo. I'm going to create all of them, right now.
+>Our demo is a chatbot course sales assistant for a fictitious AI Tinkerers Online Coding Academy, a made-up school whose course catalog sits in a private MariaDB database that no LLM training set has ever seen before. In Smarter the entire app is defined with around a half dozen YAML files managed in a public GitHub repo. They look a lot like Kubernetes manifests and for the adventurous types there's even a CLI that behaves exactly like kubectl. But I'm going to create everything right now using the web console instead.
 
 - Click **Apply repository**. While the stepper moves Queued → Clone → Apply and the rows turn green:
 
->Smarter scans the repo contents, builds a dependency graph, and then applies each one serially. It's an idempotent update, like `kubectl apply`. This creates a collection of managed resources, but it doesn't deploy anything.
+>Smarter scans the repo contents, builds a dependency graph, and then applies each of these serially. It's an idempotent update, just like `kubectl apply`. Ok, we just created a collection of managed resources, but, it doesn't deploy anything. So lets head over the Prompt Engineer Workbench to see if they work.
 
 - Point at the four kinds in the KIND column: two of each. **8 applied, 0 failed.**
 
@@ -36,9 +33,9 @@
 
 - **LLM Clients**: the two AI Tinkerers assistants. Open `aitinkerers_sql` in the Prompt Engineer Workbench and click *"My budget is $1,000. What courses can I take?"*
 
->One tool call, `max_cost` of 1000, answered from the private database.
+>This is basically an IDE for prompt engineers. This is where my students spend most of their time. They can drill down all the way into the belly of the beast if they want, which is pretty amazing.
 
-## 4. The stack, the tool, and the credential (1:38)
+## 4. The stack, the tool, and the credential (1:33)
 
 - Open the **Architecture** tab of `aitinkerers_sql`: LLMClient → shared Provider → SqlPlugin → SqlConnection → Secret.
 
@@ -62,7 +59,7 @@
 
 >LLM Clients are deployable resources btw, and there's a wizard style gui to help you with next steps for whatever it is you have in mind.
 
-## 5. The close (0:55)
+## 5. The close (0:56)
 
 >Smarter is completely open source: not freemium, no paid tier. You can install it on your laptop in about 20 minutes, with an "almost" one-click `make` command.
 
