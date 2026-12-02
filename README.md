@@ -12,7 +12,7 @@ Two complete [Smarter](https://smarter.sh) component-based applications demonstr
 ## Background
 
 The AI Tinkerers Online Coding Academy is a fictional online coding academy ostensibly sponsored by AI Tinkerers. Its 48 computer science courses, from **CS101 Introduction to Computer Science** to **CS408 Professional Practice**, cost
-$450 to $1,000 each, and most have a prerequisite. The catalogue lives in a private MariaDB database and also made available behind a private REST API. The Academy wants an assistant that answers questions like _"My budget
+$450 to $1,000 each, and most have a prerequisite. The catalogue lives in a private MariaDB database and is also made available behind a private REST API. Both applications are online course sales assistants that answer questions like _"My budget
 is $1,000. What AI courses can I take?"_ from that data.
 
 The applications in this repo demonstrate a couple of Smarter's [Plugin](https://docs.smarter.sh/en/latest/smarter-resources/smarter-llmtool.html) extensions for [LLM Tool calling](https://docs.smarter.sh/en/latest/smarter-resources/llmtool/how-tools-work.html). More example applications are available at [https://blog.smarter.sh](https://blog.smarter.sh/category/tutorials/)
@@ -50,7 +50,7 @@ sequenceDiagram
 
 The demo builds the Academy's course advisor, **Alvin**, twice: `aitinkerers_sql` over the database and
 `aitinkerers_api` over the API. Both answer the same questions, so you can compare the two approaches side by
-side. Neither needed any code: just eight manifests in [`src/`](src/).
+side. All Smarter managed resources are defined and declared with [YAML manifests](src/) similar to what Kubernetes uses.
 
 ```mermaid
 flowchart LR
