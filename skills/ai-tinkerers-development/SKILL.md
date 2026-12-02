@@ -5,8 +5,10 @@ description: Start here for any change to the ai-tinkerers repository, the AI Ti
 
 # AI Tinkerers Development
 
-This repository is a demo for an AI Tinkerers talk. AI Tinkerers is a fictional online code academy with 48
-computer science courses, whose catalogue lives in a private database and behind a private web api. Two
+This repository is a demo for a talk at AI Tinkerers in Cambridge, MA. AI Tinkerers is a real organization; the
+**AI Tinkerers Online Coding Academy** ("the Academy") is a fictional online coding academy that it sponsors, not a
+business. The Academy offers 48 computer science courses, whose catalogue lives in a private database and behind a
+private web api. Call it the Academy, never just "AI Tinkerers", in the README and in the manifests. Two
 Smarter assistants answer students' questions from that catalogue, one through a **SqlPlugin**, one through
 an **ApiPlugin**, with no code: only manifests. The README tells the story. Read it before changing anything a
 reader sees.

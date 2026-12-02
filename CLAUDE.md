@@ -3,7 +3,8 @@
 Guidance for Claude Code (and other coding agents) working in this repository.
 
 This repository is the **AI Tinkerers demo** of [Smarter](https://smarter.sh)'s no-code tool calling: an AI
-course advisor for a fictional online code academy whose catalogue lives in a private database and behind a
+course advisor for the AI Tinkerers Online Coding Academy, a fictional online coding academy sponsored by AI
+Tinkerers, whose catalogue lives in a private database and behind a
 private web api. It holds only Smarter YAML manifests (two Secrets, a SqlConnection, an ApiConnection
 template, a SqlPlugin, an ApiPlugin and two LLMClients) under `src/`, plus the README and the checks. There
 is no application code.

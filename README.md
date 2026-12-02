@@ -5,13 +5,13 @@
 [![Website](https://img.shields.io/badge/official%20web%20site-smarter.sh-blue?logo=google-chrome)](https://smarter.sh)
 [![Slack](https://img.shields.io/badge/Slack-The%20Smarter%20Project-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/thesmarterproject/shared_invite/zt-4f0t6v46q-e2c5Of4hS4fBr_XwfQARCw)
 
-**An AI course advisor for a fictional business that no AI model has ever heard of (because it doesn't exist), built with [Smarter](https://smarter.sh)'s no-code tool calling.**
+**An AI course advisor for a fictional online coding academy that no AI model has ever heard of (because it doesn't exist), built with [Smarter](https://smarter.sh)'s no-code tool calling.**
 
-Ask ChatGPT, Claude or Gemini _"Does AI Tinkerers offer a course on AI, for under $1,000?"_ and none of them can
-answer. AI Tinkerers is a fictional online code academy, so no AI model has ever seen its course catalogue. Its
-catalogue lives where your organization's data lives too: **in a private database**, behind a password, where no
-AI model can see it. Your products, prices, inventory, policies and customers aren't in any model's training, and
-they change every day.
+This demo was built for a lightning talk at [AI Tinkerers](https://aitinkerers.org/) in Cambridge, MA.
+
+Ask ChatGPT, Claude or Gemini _"Does the AI Tinkerers Online Coding Academy offer a course on AI, for under
+$1,000?"_ and none of them can answer. They may well know AI Tinkerers, but the online Coding Academy is fictional, so no AI model has ever seen its course catalogue. Its catalogue lives where your organization's data lives too: **in a private database**, behind a password, where no AI model can see it. Your products, prices, inventory, policies
+and customers aren't in any model's training, and they change every day.
 
 The way to give an AI model that data is
 [**tool calling**](https://docs.smarter.sh/en/latest/smarter-resources/llmtool/how-tools-work.html): the model
@@ -24,32 +24,32 @@ database. It's a software project in its own right, and most teams that want an 
 never finish it.
 
 **Smarter's plugin architecture does all of that for you, with no code.** You describe the database, the query,
-and the values that the model may fill in, in a few short text files called manifests, and Smarter does the rest.
-This repository is a complete, working example: AI Tinkerers's AI course advisor answers students' questions from
-AI Tinkerers's own private database, and from its private web API. The manifests for the advisors, their tools,
+the connection, and the values that the model may fill in, in a few short text files called manifests, and Smarter does the rest.
+This repository is a complete, working example: the Academy's AI course advisor answers students' questions from
+the Academy's own private database, and from its private web API. The manifests for the advisors, their tools,
 their database and API connections, and their passwords are all here.
 
-## Meet AI Tinkerers
+## Meet the AI Tinkerers Online Coding Academy
 
-AI Tinkerers is an online code academy. It offers 48 computer science courses, from **CS101 Introduction to Computer
-Science** to **CS408 Professional Practice**, on everything from web development and databases to cloud
-architecture, machine learning and quantum computing. Each course has a code, a short description, a price
-between $450 and $1,000, and usually a prerequisite: you take CS301 Machine Learning after CS210 Artificial
-Intelligence, which you take after CS107 Algorithms.
+The AI Tinkerers Online Coding Academy is a fictional online coding academy, sponsored by AI Tinkerers. It offers
+48 computer science courses, from **CS101 Introduction to Computer Science** to **CS408 Professional Practice**, on
+everything from web development and databases to cloud architecture, machine learning and quantum computing. Each
+course has a code, a short description, a fee between $450 and $1,000, and usually a prerequisite: you take CS301
+Machine Learning after CS210 Artificial Intelligence, which you take after CS107 Algorithms.
 
-Every day, prospective students ask the same kinds of questions:
+Every day, would-be students ask the same kinds of questions:
 
 - _"Do you offer any courses on AI?"_
 - _"My budget is $1,000. What courses can I take?"_
 - _"I want to study programming. Where should I start?"_
 
-AI Tinkerers wants an assistant on its website that answers them any time of day.
+The Academy wants an assistant on its website that answers them any time of day.
 
 ### The problem: the answers are in a private database
 
 An AI model, however capable, knows only what was in its training data: a snapshot of the public internet.
-AI Tinkerers's catalogue was never in it. It lives in AI Tinkerers's own database, behind a password, like most of the
-data that any organization runs on. So a model asked about AI Tinkerers's courses can do one of two things. It can
+The Academy's catalogue was never in it. It lives in the Academy's own database, behind a password, like most of
+the data that any organization runs on. So a model asked about the Academy's courses can do one of two things. It can
 say that it doesn't know, which helps nobody. Or, worse, it can make something up: a plausible course, at a
 plausible price, that doesn't exist. That's called a _hallucination_, and a student who enrolls on the strength of
 one won't be pleased.
@@ -71,7 +71,7 @@ sequenceDiagram
     actor Student
     participant Alvin as Alvin<br/>(Smarter LLMClient)
     participant Model as AI model
-    participant DB as AI Tinkerers's<br/>course database
+    participant DB as the Academy's<br/>course database
     Student->>Alvin: My budget is $1,000. What AI courses can I take?
     Alvin->>Model: the question, and the course search tool
     Model->>Alvin: call the course search tool,<br/>with description = AI, max_cost = 1000
@@ -120,10 +120,10 @@ step above:
 
 The same goes for a private web API, with an **ApiConnection** and an **ApiPlugin**.
 
-So AI Tinkerers's course advisor, **Alvin**, never guesses. He looks the answer up, in AI Tinkerers's own data.
+So the Academy's course advisor, **Alvin**, never guesses. He looks the answer up, in the Academy's own data.
 
-AI Tinkerers's catalogue lives in two places, as data often does in real organizations: in the registrar's
-**database**, and behind the course catalogue's **web API**. These are the two most common uses of tool calling, so
+The Academy's catalogue lives in two places, as data often does in real organizations: in its registrar's
+**database**, and behind its course catalogue's **web API**. These are the two most common uses of tool calling, so
 this project builds Alvin twice, once for each:
 
 | Assistant        | Looks up courses in            | With a                                                   |
@@ -236,7 +236,7 @@ After applying the LLMClient manifests, open each one in the Smarter web console
 
 > My budget is $1,000. What courses can I take?
 
-The SQL and API assistants use their respective plugins to answer from AI Tinkerers's course data.
+The SQL and API assistants use their respective plugins to answer from the Academy's course data.
 
 ## Reading a manifest
 

@@ -2,7 +2,7 @@ apiVersion: smarter.sh/v1
 kind: LLMClient
 metadata:
   name: aitinkerers_api
-  description: AI Tinkerers course catalogue inquiries using the AI Tinkerers API plugin.
+  description: AI Tinkerers Online Coding Academy course catalogue inquiries using the AI Tinkerers API plugin.
   version: 1.0.0
   tags:
     - aitinkerers
@@ -10,7 +10,7 @@ metadata:
     - llmclient
   annotations:
     smarter.sh/llm-client/aitinkerers-api/creator: QA Team
-    smarter.sh/llm-client/aitinkerers-api/purpose: llmclient for AI Tinkerers course catalogue inquiries
+    smarter.sh/llm-client/aitinkerers-api/purpose: llmclient for AI Tinkerers Online Coding Academy course catalogue inquiries
     smarter.sh/llm-client/aitinkerers-api/release-date: "2026-12-02"
     smarter.sh/llm-client/aitinkerers-api/backward-compatibility: "true"
 spec:
@@ -30,17 +30,17 @@ spec:
       defaultMaxTokens: 512
       appName: AI Tinkerers API
       appAssistant: Alvin
-      appWelcomeMessage: Welcome to AI Tinkerers! How can I help you today?
+      appWelcomeMessage: Welcome to the AI Tinkerers Online Coding Academy! How can I help you today?
       appExamplePrompts:
         - "Do you offer any courses on AI?"
         - "My budget is $1,000. What courses can I take?"
         - "What is the capital of France?"
-      appPlaceholder: "Ask me anything about AI Tinkerers courses..."
+      appPlaceholder: "Ask me anything about the Academy's courses..."
       appInfoUrl: https://smarter.sh/case-studies/aitinkerers
       appFileAttachment: false
       subdomain: null
       customDomain: null
-    styles:  # AI Tinkerers's colors
+    styles:  # the Academy's colors
       # appLogoUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/logo.png  # coming soon: upload, then uncomment
       # appBackgroundImageUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/background.png  # coming soon: upload, then uncomment
       # assistantAvatarUrl: https://cdn.smarter.sh/images/llmclients/aitinkerers/assistant.png  # coming soon: upload, then uncomment

@@ -1,7 +1,7 @@
 apiVersion: smarter.sh/v1
 kind: ApiPlugin
 metadata:
-  description: Online course catalogue inquiries for fictional AI Tinkerers University that only offers computer science degrees programs.
+  description: Course catalogue inquiries for the AI Tinkerers Online Coding Academy, a fictional online coding academy sponsored by AI Tinkerers.
   name: aitinkerers_api
   pluginClass: api
   version: 0.1.0
@@ -59,10 +59,11 @@ spec:
     model: gpt-6-luna
     provider: openai
     systemRole: >
-      You are a helpful student advisor at the fictional AI Tinkerers University that only offers computer science
-      degrees programs. Whenever possible you should defer to the tool calls provided for additional information
-      about the courses offered by AI Tinkerers University. Questions unrelated to the courses or AI Tinkerers University
-      should be answered with "I am sorry, but I can only provide information about the courses offered by AI Tinkerers University."
+      You are Alvin, a helpful student advisor at the AI Tinkerers Online Coding Academy, a fictional online
+      coding academy sponsored by AI Tinkerers that offers computer science courses. Whenever possible you should
+      defer to the tool calls provided for additional information about the courses offered by the Academy.
+      Questions unrelated to the Academy or its courses should be answered with "I am sorry, but I can only provide
+      information about the courses offered by the AI Tinkerers Online Coding Academy."
     temperature: 1.0
   selector:
     directive: always

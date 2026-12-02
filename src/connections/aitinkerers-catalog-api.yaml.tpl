@@ -1,4 +1,4 @@
-# The api of this platform, whose /api/v1/demos/stackademy/course-catalogue/ is the AI Tinkerers course catalogue.
+# The api of this platform, whose /api/v1/demos/stackademy/course-catalogue/ is the AI Tinkerers Online Coding Academy's course catalogue.
 # The route keeps the name of Smarter's built-in Stackademy example, whose course catalogue this demo borrows.
 #
 # This file is a template. When a Smarter platform loads this repository, it fills in the two placeholders
@@ -12,14 +12,14 @@
 apiVersion: smarter.sh/v1
 kind: ApiConnection
 metadata:
-  description: Api connection to this platform's AI Tinkerers course catalogue, /api/v1/demos/stackademy/course-catalogue/
+  description: Api connection to this platform's AI Tinkerers Online Coding Academy course catalogue, /api/v1/demos/stackademy/course-catalogue/
   name: aitinkerers_catalog_api
   version: 1.0.0
   tags:
     - aitinkerers
     - api
   annotations:
-    smarter.sh/aitinkerers/owner: AI Tinkerers IT
+    smarter.sh/aitinkerers/owner: AI Tinkerers Online Coding Academy IT
     smarter.sh/aitinkerers/purpose: the course catalogue api, for the AI Tinkerers API advisor
 spec:
   connection:
