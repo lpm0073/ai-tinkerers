@@ -52,32 +52,9 @@ The demo builds the Academy's course advisor, **Alvin**, twice: `aitinkerers_sql
 `aitinkerers_api` over the API. Both answer the same questions, so you can compare the two approaches side by
 side. All Smarter managed resources are defined and declared with [YAML manifests](src/) similar to what Kubernetes uses.
 
-```mermaid
-flowchart LR
-    subgraph secrets["Secrets"]
-        DBSecret["aitinkerers_catalog_db_password"]
-        APISecret["aitinkerers_catalog_api_key"]
-    end
-    subgraph connections["Connections"]
-        DBConnection["aitinkerers_catalog_db"]
-        APIConnection["aitinkerers_catalog_api"]
-    end
-    subgraph plugins["Plugins"]
-        SQLPlugin["aitinkerers_sql"]
-        APIPlugin["aitinkerers_api"]
-    end
-    subgraph assistants["LLMClients"]
-        SQLClient["aitinkerers_sql"]
-        APIClient["aitinkerers_api"]
-    end
-
-    DBSecret --> DBConnection --> SQLPlugin --> SQLClient
-    APISecret --> APIConnection --> APIPlugin --> APIClient
-```
-
-Once they're applied, the Smarter web console shows the same stack. This is the **Architecture** tab of
-`aitinkerers_sql`: the LLMClient, its AI provider, the SqlPlugin, the SqlConnection, and the database password
-Secret.
+This is the **Architecture** tab of `aitinkerers_sql` in the Smarter web console: the LLMClient, its AI provider,
+the SqlPlugin, the SqlConnection, and the database password Secret. `aitinkerers_api` has the same shape, with an
+ApiPlugin, an ApiConnection and the API key Secret.
 
 ![The Architecture tab of aitinkerers_sql in the Smarter web console](docs/static/application-stack.png)
 
