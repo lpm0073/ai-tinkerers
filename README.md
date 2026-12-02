@@ -5,12 +5,12 @@
 [![Website](https://img.shields.io/badge/official%20web%20site-smarter.sh-blue?logo=google-chrome)](https://smarter.sh)
 [![Slack](https://img.shields.io/badge/Slack-The%20Smarter%20Project-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/thesmarterproject/shared_invite/zt-4f0t6v46q-e2c5Of4hS4fBr_XwfQARCw)
 
-**An AI course advisor for a fictional online coding academy that no AI model has ever heard of (because it doesn't exist), built with [Smarter](https://smarter.sh)'s no-code tool calling.**
+**An AI course advisor for a fictional online coding academy that no AI model has ever heard of (because it doesn't exist), built as a [Smarter](https://smarter.sh) component-based application**
 
 This demo was built for a lightning talk at [AI Tinkerers](https://aitinkerers.org/) in Cambridge, MA.
 
 Ask ChatGPT, Claude or Gemini _"Does the AI Tinkerers Online Coding Academy offer a course on AI, for under
-$1,000?"_ and none of them can answer. They may well know AI Tinkerers, but the online Coding Academy is fictional, so no AI model has ever seen its course catalogue. Its catalogue lives where your organization's data lives too: **in a private database**, behind a password, where no AI model can see it. Your products, prices, inventory, policies
+$1,000?"_ and none of them can answer. They may well know AI Tinkerers, but the online Coding Academy is fictional, so no AI model has ever seen its course catalogue. Its catalogue lives where your organization's data lives too: **in a private database**, behind a password, behind a firewall with no open ports, where no AI model can see it. Your products, prices, inventory, policies
 and customers aren't in any model's training, and they change every day.
 
 The way to give an AI model that data is
