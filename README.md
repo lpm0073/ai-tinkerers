@@ -5,66 +5,30 @@
 [![Website](https://img.shields.io/badge/official%20web%20site-smarter.sh-blue?logo=google-chrome)](https://smarter.sh)
 [![Slack](https://img.shields.io/badge/Slack-The%20Smarter%20Project-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/thesmarterproject/shared_invite/zt-4f0t6v46q-e2c5Of4hS4fBr_XwfQARCw)
 
-**An AI course advisor for a fictional online coding academy that no AI model has ever heard of (because it doesn't exist), built as a [Smarter](https://smarter.sh) component-based application**
+Two complete [Smarter](https://smarter.sh) component-based applications demonstrating respectively, SQL database and REST API integrations to LLM tool calls using Smarter managed resources.
 
-This demo was built for a lightning talk at [AI Tinkerers](https://aitinkerers.org/) in Cambridge, MA.
+**This demo was built for a lightning talk at [AI Tinkerers](https://aitinkerers.org/) in Cambridge, MA.**
 
-Ask ChatGPT, Claude or Gemini _"Does the AI Tinkerers Online Coding Academy offer a course on AI, for under
-$1,000?"_ and none of them can answer. They may well know AI Tinkerers, but the online Coding Academy is fictional, so no AI model has ever seen its course catalogue. Its catalogue lives where your organization's data lives too: **in a private database**, behind a password, behind a firewall with no open ports, where no AI model can see it. Your products, prices, inventory, policies
-and customers aren't in any model's training, and they change every day.
+## Background
 
-The way to give an AI model that data is
-[**tool calling**](https://docs.smarter.sh/en/latest/smarter-resources/llmtool/how-tools-work.html): the model
-asks your application to look something up, and answers from what comes back. But **connecting a private
-database to an LLM's tool calls is cumbersome.** Someone has to describe each query to the model in the
-format that each AI provider expects, turn the values that the model chooses into a query that can't be abused,
-connect to the database securely, with credentials that the model never sees, run the query, trim the results to
-fit the model, pass them back, and repeat until the model has its answer, for every provider, every model, every
-database. It's a software project in its own right, and most teams that want an AI assistant over their own data
-never finish it.
+The AI Tinkerers Online Coding Academy is a fictional online coding academy ostensibly sponsored by AI Tinkerers. Its 48 computer science courses, from **CS101 Introduction to Computer Science** to **CS408 Professional Practice**, cost
+$450 to $1,000 each, and most have a prerequisite. The catalogue lives in a private MariaDB database and also made available behind a private REST API. The Academy wants an assistant that answers questions like _"My budget
+is $1,000. What AI courses can I take?"_ from that data.
 
-**Smarter's plugin architecture does all of that for you, with no code.** You describe the database, the query,
-the connection, and the values that the model may fill in, in a few short text files called manifests, and Smarter does the rest.
-This repository is a complete, working example: the Academy's AI course advisor answers students' questions from
-the Academy's own private database, and from its private web API. The manifests for the advisors, their tools,
-their database and API connections, and their passwords are all here.
+The applications in this repo demonstrate a couple of Smarter's [Plugin](https://docs.smarter.sh/en/latest/smarter-resources/smarter-llmtool.html) extensions for [LLM Tool calling](https://docs.smarter.sh/en/latest/smarter-resources/llmtool/how-tools-work.html). More example applications are available at [https://blog.smarter.sh](https://blog.smarter.sh/category/tutorials/)
 
-## Meet the AI Tinkerers Online Coding Academy
+Both application stacks consist of the following:
 
-The AI Tinkerers Online Coding Academy is a fictional online coding academy, sponsored by AI Tinkerers. It offers
-48 computer science courses, from **CS101 Introduction to Computer Science** to **CS408 Professional Practice**, on
-everything from web development and databases to cloud architecture, machine learning and quantum computing. Each
-course has a code, a short description, a fee between $450 and $1,000, and usually a prerequisite: you take CS301
-Machine Learning after CS210 Artificial Intelligence, which you take after CS107 Algorithms.
+| What you write, in a manifest                                       | What Smarter does with it                                                                  |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| A **Secret**: the database password                                 | Stores it encrypted. Nothing else refers to it except by name, and the model never sees it. |
+| A **SqlConnection**: host, database, user, and the Secret's name    | Manages the connections: pooling, timeouts, and an SSH tunnel or proxy if you need one.   |
+| A **SqlPlugin**: a parameterized SQL query, and its parameters      | Generates the tool schema, binds the model's arguments, runs the query, returns the rows. |
+| An **LLMClient**: provider, model, system prompt, and plugin names  | Runs the tool-call loop with the provider and serves the chat.                            |
 
-Every day, would-be students ask the same kinds of questions:
+An **ApiConnection** and an **ApiPlugin** do the same for a REST API.
 
-- _"Do you offer any courses on AI?"_
-- _"My budget is $1,000. What courses can I take?"_
-- _"I want to study programming. Where should I start?"_
-
-The Academy wants an assistant on its website that answers them any time of day.
-
-### The problem: the answers are in a private database
-
-An AI model, however capable, knows only what was in its training data: a snapshot of the public internet.
-The Academy's catalogue was never in it. It lives in the Academy's own database, behind a password, like most of
-the data that any organization runs on. So a model asked about the Academy's courses can do one of two things. It can
-say that it doesn't know, which helps nobody. Or, worse, it can make something up: a plausible course, at a
-plausible price, that doesn't exist. That's called a _hallucination_, and a student who enrolls on the strength of
-one won't be pleased.
-
-Better instructions can't fix this, because the knowledge simply isn't in the model. Pasting the whole catalogue
-into the prompt doesn't work either: real catalogues are large, they change, and a prompt that's out of date is
-just a slower way to be wrong. The model has to be able to **ask the database**.
-
-### Tool calling: how a model asks the database
-
-Modern AI models can do something better than guess: they can ask for help. This is called
-[**tool calling**](https://docs.smarter.sh/en/latest/smarter-resources/llmtool/how-tools-work.html) (or function
-calling). The application tells the model which tools it may use, and what each one does. When a question needs
-one, the model doesn't answer. Instead, it asks the application to run the tool, and says with which values. The
-application runs it, and hands the result back to the model, which answers from those facts.
+One request, end to end, through the SQL assistant:
 
 ```mermaid
 sequenceDiagram
@@ -82,68 +46,11 @@ sequenceDiagram
     Alvin->>Student: You can take CS210 Artificial Intelligence, for $700...
 ```
 
-### Why connecting a private database to tool calls is so hard
-
-The diagram looks simple. Building it isn't. Every arrow in it is code that someone has to write, secure and
-maintain:
-
-- **Describing the tool to the model.** Each query must be described as a function, with typed parameters, in the
-  format that the AI provider expects. OpenAI, Google, Meta and the others each expect something slightly
-  different.
-- **Turning the model's values into a safe query.** The model chooses the values, from whatever the user typed. Put
-  them into SQL carelessly, and a user can rewrite your query (_SQL injection_) and read, or destroy, your data.
-- **Reaching the database.** It's private, so it needs a network route, a driver, a pool of connections, timeouts,
-  sometimes an SSH tunnel or a proxy.
-- **Keeping the credentials secret.** The database password must be stored encrypted, and must never reach the
-  model, the prompt, the chat or the logs.
-- **Running the conversation.** Send the question and the tools, receive the tool call, run it, trim the rows so
-  that they fit the model, send them back, and repeat until the model answers, for every provider and model you
-  support.
-- **Operating it.** Logging every call, caching repeated queries, controlling costs, and changing any of it without
-  breaking the assistant that your users depend on.
-
-It's a software project in its own right, and it's different for every database and every web API. That's why
-most teams that want an AI assistant over their own data never get there.
-
-### The solution: Smarter's plugins, with no code
-
-This is the problem that Smarter's [**plugin architecture**](https://docs.smarter.sh/en/latest/smarter-resources/smarter-llmtool.html)
-was built to solve, and it's about half of Smarter. You describe what you want, in manifests, and Smarter does every
-step above:
-
-| What you write, in a manifest                                                | What Smarter does with it                                                                                      |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| A **Secret**: the database password                                          | Stores it encrypted. Nothing else ever spells it out, and the model never sees it.                             |
-| A **SqlConnection**: the database's address, user, and the Secret's name     | Connects to the database securely, with a pool of connections and timeouts.                                    |
-| A **SqlPlugin**: the SQL query, and its parameters described in plain words  | Describes the tool to the model, puts the model's values into the query safely, runs it, and returns the rows. |
-| An **LLMClient**: the AI model, its instructions, and the plugins it may use | Runs the whole conversation with the AI provider, tool calls included, and serves the chat.                    |
-
-The same goes for a private web API, with an **ApiConnection** and an **ApiPlugin**.
-
-So the Academy's course advisor, **Alvin**, never guesses. He looks the answer up, in the Academy's own data.
-
-The Academy's catalogue lives in two places, as data often does in real organizations: in its registrar's
-**database**, and behind its course catalogue's **web API**. These are the two most common uses of tool calling, so
-this project builds Alvin twice, once for each:
-
-| Assistant        | Looks up courses in            | With a                                                   |
-| ---------------- | ------------------------------ | -------------------------------------------------------- |
-| `aitinkerers_sql` | the course database (MariaDB)  | SqlPlugin: a SQL query, with the model's values in it    |
-| `aitinkerers_api` | the course catalogue's web API | ApiPlugin: a web API call, with the model's values in it |
-
-Both answer the same questions, so you can compare the two approaches side by side and copy whichever fits your
-own data. Neither needed a line of code.
-
 ## What is included
 
-The repository contains eight manifests:
-
-| Folder | Manifests | Purpose |
-| --- | --- | --- |
-| [`src/secrets/`](src/secrets/) | 2 | Demo database password and course catalogue API key |
-| [`src/connections/`](src/connections/) | 2 | SQL and API connections |
-| [`src/plugins/`](src/plugins/) | 2 | SQL and API tools |
-| [`src/llm-clients/`](src/llm-clients/) | 2 | The AI Tinkerers SQL and API assistants |
+The demo builds the Academy's course advisor, **Alvin**, twice: `aitinkerers_sql` over the database and
+`aitinkerers_api` over the API. Both answer the same questions, so you can compare the two approaches side by
+side. Neither needed any code: just eight manifests in [`src/`](src/).
 
 ```mermaid
 flowchart LR
@@ -237,6 +144,12 @@ Apply the manifests in dependency order through the Smarter web console's **Appl
 5. [`src/llm-clients/`](src/llm-clients/)
 
 A dependent resource can only refer to a resource that has already been created. Applying an unchanged manifest again updates the resource declaratively.
+
+You can also apply them all at once: on the **Apply Manifest** page, choose **From a GitHub repository**, enter
+`https://github.com/lpm0073/ai-tinkerers` and choose **Apply repository**. Smarter applies every manifest in
+dependency order and lists the result of each.
+
+![All eight manifests applied from this repository on the Apply Manifest page](docs/static/batch-apply.png)
 
 After applying the LLMClient manifests, open each one in the Smarter web console and choose **Chat**. Ask, for example:
 
