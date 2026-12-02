@@ -1,0 +1,73 @@
+# AI Tinkerers live demo
+
+**Total time: about 5:10, 10 seconds over** (intro 1:12, build 1:00, run 0:25, stack/tool/credential 1:38, close 0:55)
+
+- Smarter origin story: born from a failed attempt at creating a good instructional tool / cookiecutter for LLM prompting with tool calls
+- the manifest idea comes from Kubernetes, where you fill out a form then magic and fairy dust creates your cloud infrastructure
+
+---
+
+## 1. What Smarter is, and who it's for (1:12)
+
+>[talking head] in late 2022 I set out to create an [instructional tool](https://github.com/FullStackWithLawrence/aws-openai) for working with LLM tool calls. That ended up being a dismal failure, not because it didn't work but because no student could understand it. Too many languages and too much in the way of technical know-how requirements across a variety of topics. So the project I'm about to show you -- my 2nd attempt at this -- was born out of that experience.
+
+>[talking head] The Smarter Project is an open source Docker-based Python-Django project that began in 2023. It focuses more broadly on how non-technical professionals can leverage generative AI for their jobs. Smarter runs natively on Kubernetes or on your laptop. It's been in production for a year, and it recently bumped to version 1.0.
+
+>[voiceover] It's used two ways: organizations use it to build governed AI applications, and instructors use it to teach AI. Both groups need the same thing: an AI application that works with managed resources on *their* data. So that's what I'll build for you, live, in three minutes.
+---
+
+**Internal notes:** this room knows tool calling as well as you do. Explain nothing about the loop, function schemas or hallucination. Spend every second on what they haven't seen: the declarative resource model, GitOps apply by an ordinary user, credential indirection, and where the tool call actually runs.
+
+---
+
+## 2. Build an application from a GitHub repo (1:00)
+
+- On screen: the console tab, **Apply Manifest → From a GitHub repository**, URL already filled in.
+
+>The demo is a chatbot course advisor for a fictitious AI Tinkerers Online Coding Academy, a made-up school whose course catalog sits in a private MariaDB database that no LLM training set has ever seen. In Smarter that whole app is eight YAML files in this GitHub repo (a password, a database connection, a SQL tool and the chatbot itself, plus a twin that reads a REST API variant), and I'm about to load them, signed in as an ordinary user.
+
+- Click **Apply repository**. While the stepper moves Queued → Clone → Apply and the rows turn green:
+
+>Smarter scans the repo contents, builds a dependency graph, and then applies each one serially. It's an idempotent update, like `kubectl apply`. This creates a collection of managed resources, but it doesn't deploy anything.
+
+- Point at the four kinds in the KIND column: two of each. **8 applied, 0 failed.**
+
+## 3. Run the application from the workbench (0:25)
+
+- **LLM Clients**: the two AI Tinkerers assistants. Open `aitinkerers_sql` in the Prompt Engineer Workbench and click *"My budget is $1,000. What courses can I take?"*
+
+>One tool call, `max_cost` of 1000, answered from the private database.
+
+## 4. The stack, the tool, and the credential (1:38)
+
+- Open the **Architecture** tab of `aitinkerers_sql`: LLMClient → shared Provider → SqlPlugin → SqlConnection → Secret.
+
+>This is the application stack that we just built. Each component is independently owned, versioned and swappable, and the platform is LLM provider agnostic: change `provider` and `defaultModel` and the same tool runs against a completely different vendor's model.
+
+- Architecture tab, `SQLPLUGIN`.
+
+>This is the tool declaration: a parameterized query and two typed parameters. The Smarter runtime maps the tool parameters into valid LLM tool parameters. The platform processes tools like this in a queued asynchronous sandbox that works like Codejail.
+
+- Architecture tab, `SQLCONNECTION`.
+
+>The connection provides attributes for a variety of common SQL connection schemes. We're inside the VPC on the private network, so we're keeping this simple. For the avoidance of doubt, the password you see is just the name of a Smarter Secret: the real value is stored encrypted and works much like Django's user password field.
+
+- Architecture tab, `PROVIDER`
+
+>Similarly the OpenAI provider and its api key `openai`, both shared resources, are available to the application at runtime.
+
+- Open `aitinkerers_api` in the Workbench and ask the same question.
+
+>Same question, same answer, but this one came via a password-protected REST API instead of the database.
+
+>LLM Clients are deployable resources btw, and there's a wizard style gui to help you with next steps for whatever it is you have in mind.
+
+## 5. The close (0:55)
+
+>Smarter is completely open source: not freemium, no paid tier. You can install it on your laptop in about 20 minutes, with an "almost" one-click `make` command.
+
+>It ships with more than a hundred prebuilt components and more than three dozen applications that cover most real-world use cases, so you rarely start from a blank page. And for instructors, the documentation includes a complete library of course templates.
+
+>There's a lot that you didn't see due to time constraints: self-hosted LLM models, vectorstores, orchestrators, guardrails and security to name a few. Mind you, we take security seriously and we've done a lot to harden the platform up to enterprise standards. We've also done a lot in terms of making cost-efficient use of billable cloud infrastructure resources.
+
+>It's all at smarter.sh, and today's demo is at github.com/lpm0073/ai-tinkerers. Thanks.
