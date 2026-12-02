@@ -168,6 +168,12 @@ flowchart LR
     APISecret --> APIConnection --> APIPlugin --> APIClient
 ```
 
+Once they're applied, the Smarter web console shows the same stack. This is the **Architecture** tab of
+`aitinkerers_sql`: the LLMClient, its AI provider, the SqlPlugin, the SqlConnection, and the database password
+Secret.
+
+![The Architecture tab of aitinkerers_sql in the Smarter web console](docs/static/application-stack.png)
+
 ## Resources
 
 ### Secrets
